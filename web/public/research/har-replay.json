@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "experiment": "har-cross-modal",
+  "runId": "har-main-17",
+  "provenance": {
+    "kind": "recorded",
+    "split": "official-test",
+    "seed": 17,
+    "checkpointId": "sha256:9b91dec37498d23651f9fa6858358d043157059b8f57eff7369b825910150192",
+    "artifactDigest": "sha256:eac782fb1f1e98ada9877b4c49a840d71c0ef2d9d440b0a947986315a657c3da"
+  },
+  "config": {
+    "vocabularySize": 8,
+    "messageLength": 3
+  },
+  "metrics": {
+    "learned": 0.3827118644067796,
+    "noMessage": 0.26084745762711864,
+    "random": 0.2556779661016949,
+    "shuffled": 0.2530508474576271,
+    "episodes": 5900
+  },
+  "anchors": {
+    "sender": {
+      "name": "CommunicationAnchor",
+      "nodeId": "primary.sidewall.0093@028"
+    },
+    "receiver": {
+      "name": "Agent02CommunicationAnchor",
+      "nodeId": "a02:shell:22.26"
+    }
+  },
+  "episodes": [
+    {
+      "id": "0-easy-r2031",
+      "participant": 18,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-1863",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-2157",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-2119",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-2031",
+          "activity": "Walking upstairs"
+        }
+      ],
+      "correctIndex": 3,
+      "predictedIndex": 3,
+      "confidence": 0.8225628733634949,
+      "outcome": "success",
+      "event": {
+        "id": "0-easy-r2031",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          1,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "0-easy-r1310",
+      "participant": 12,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-1376",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1430",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1310",
+          "activity": "Walking"
+        },
+        {
+          "id": "test-window-1500",
+          "activity": "Walking upstairs"
+        }
+      ],
+      "correctIndex": 2,
+      "predictedIndex": 2,
+      "confidence": 0.5427610874176025,
+      "outcome": "success",
+      "event": {
+        "id": "0-easy-r1310",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          1,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "0-easy-r2155",
+      "participant": 18,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-2155",
+          "activity": "Walking"
+        },
+        {
+          "id": "test-window-2201",
+          "activity": "Walking upstairs"
+        },
+        {
+          "id": "test-window-2099",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-2073",
+          "activity": "Sitting"
+        }
+      ],
+      "correctIndex": 0,
+      "predictedIndex": 1,
+      "confidence": 0.5006955862045288,
+      "outcome": "failure",
+      "event": {
+        "id": "0-easy-r2155",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          1,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "0-easy-r237",
+      "participant": 2,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-267",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-237",
+          "activity": "Walking"
+        },
+        {
+          "id": "test-window-59",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-139",
+          "activity": "Walking upstairs"
+        }
+      ],
+      "correctIndex": 1,
+      "predictedIndex": 3,
+      "confidence": 0.4006922245025635,
+      "outcome": "failure",
+      "event": {
+        "id": "0-easy-r237",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          1,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "0-hard-r1871",
+      "participant": 18,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-1861",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1879",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1873",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1871",
+          "activity": "Standing"
+        }
+      ],
+      "correctIndex": 3,
+      "predictedIndex": 3,
+      "confidence": 0.2571553587913513,
+      "outcome": "success",
+      "event": {
+        "id": "0-hard-r1871",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "id": "0-hard-r1482",
+      "participant": 12,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-1482",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1318",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1334",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1488",
+          "activity": "Walking downstairs"
+        }
+      ],
+      "correctIndex": 0,
+      "predictedIndex": 0,
+      "confidence": 0.2714596092700958,
+      "outcome": "success",
+      "event": {
+        "id": "0-hard-r1482",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          1,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "0-hard-r1584",
+      "participant": 13,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-1586",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1592",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1604",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1584",
+          "activity": "Laying"
+        }
+      ],
+      "correctIndex": 3,
+      "predictedIndex": 0,
+      "confidence": 0.2686338722705841,
+      "outcome": "failure",
+      "event": {
+        "id": "0-hard-r1584",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "id": "0-hard-r1424",
+      "participant": 12,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-1420",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1262",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1424",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-1434",
+          "activity": "Laying"
+        }
+      ],
+      "correctIndex": 2,
+      "predictedIndex": 0,
+      "confidence": 0.2722410261631012,
+      "outcome": "failure",
+      "event": {
+        "id": "0-hard-r1424",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "sender",
+        "targetAgentId": "receiver",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "id": "1-easy-r2155",
+      "participant": 18,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-2155",
+          "activity": "Walking"
+        },
+        {
+          "id": "test-window-2201",
+          "activity": "Walking upstairs"
+        },
+        {
+          "id": "test-window-2099",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-2073",
+          "activity": "Sitting"
+        }
+      ],
+      "correctIndex": 0,
+      "predictedIndex": 0,
+      "confidence": 0.5032733082771301,
+      "outcome": "success",
+      "event": {
+        "id": "1-easy-r2155",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "1-easy-r2325",
+      "participant": 20,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-2309",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-2241",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-2325",
+          "activity": "Walking"
+        },
+        {
+          "id": "test-window-2559",
+          "activity": "Walking upstairs"
+        }
+      ],
+      "correctIndex": 2,
+      "predictedIndex": 2,
+      "confidence": 0.5344244241714478,
+      "outcome": "success",
+      "event": {
+        "id": "1-easy-r2325",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "1-easy-r237",
+      "participant": 2,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-267",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-237",
+          "activity": "Walking"
+        },
+        {
+          "id": "test-window-59",
+          "activity": "Laying"
+        },
+        {
+          "id": "test-window-139",
+          "activity": "Walking upstairs"
+        }
+      ],
+      "correctIndex": 1,
+      "predictedIndex": 3,
+      "confidence": 0.38675951957702637,
+      "outcome": "failure",
+      "event": {
+        "id": "1-easy-r237",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "1-easy-r1784",
+      "participant": 13,
+      "difficulty": "easy",
+      "candidates": [
+        {
+          "id": "test-window-1656",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1746",
+          "activity": "Sitting"
+        },
+        {
+          "id": "test-window-1690",
+          "activity": "Walking upstairs"
+        },
+        {
+          "id": "test-window-1784",
+          "activity": "Walking"
+        }
+      ],
+      "correctIndex": 3,
+      "predictedIndex": 2,
+      "confidence": 0.3583630621433258,
+      "outcome": "failure",
+      "event": {
+        "id": "1-easy-r1784",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "1-hard-r2225",
+      "participant": 20,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-2421",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-2417",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-2407",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-2225",
+          "activity": "Standing"
+        }
+      ],
+      "correctIndex": 3,
+      "predictedIndex": 3,
+      "confidence": 0.3338661193847656,
+      "outcome": "success",
+      "event": {
+        "id": "1-hard-r2225",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          4,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "1-hard-r752",
+      "participant": 9,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-722",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-864",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-752",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-876",
+          "activity": "Walking downstairs"
+        }
+      ],
+      "correctIndex": 2,
+      "predictedIndex": 2,
+      "confidence": 0.2692092955112457,
+      "outcome": "success",
+      "event": {
+        "id": "1-hard-r752",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "1-hard-r1871",
+      "participant": 18,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-1861",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1879",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1873",
+          "activity": "Standing"
+        },
+        {
+          "id": "test-window-1871",
+          "activity": "Standing"
+        }
+      ],
+      "correctIndex": 3,
+      "predictedIndex": 0,
+      "confidence": 0.25396475195884705,
+      "outcome": "failure",
+      "event": {
+        "id": "1-hard-r1871",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          4,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "1-hard-r1482",
+      "participant": 12,
+      "difficulty": "hard",
+      "candidates": [
+        {
+          "id": "test-window-1482",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1318",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1334",
+          "activity": "Walking downstairs"
+        },
+        {
+          "id": "test-window-1488",
+          "activity": "Walking downstairs"
+        }
+      ],
+      "correctIndex": 0,
+      "predictedIndex": 2,
+      "confidence": 0.2777470648288727,
+      "outcome": "failure",
+      "event": {
+        "id": "1-hard-r1482",
+        "timestamp": 0,
+        "duration": 4,
+        "sourceAgentId": "receiver",
+        "targetAgentId": "sender",
+        "sourceRegion": "temple",
+        "targetRegion": "cheek",
+        "tokenIds": [
+          0,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

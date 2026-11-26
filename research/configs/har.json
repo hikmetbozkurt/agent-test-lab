@@ -1,0 +1,13 @@
+{
+  "validation_subjects": [5, 14, 23, 29],
+  "episode_seed": 81701,
+  "main_seeds": [17, 41, 73],
+  "channels": {"main": [8, 3], "restricted": [4, 1]},
+  "epochs": 16,
+  "patience": 6,
+  "batch_size": 128,
+  "lr": 0.002,
+  "cpu_threads": 1,
+  "control_replicates": 8,
+  "bootstrap_replicates": 6000
+}

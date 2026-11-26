@@ -1,0 +1,73 @@
+# Public release allowlist. Keep local-only directories outside the repository index.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
+!/assets/
+!/docs/
+!/research/
+!/web/
+
+# Published documentation and the actual application screenshot.
+/docs/*
+!/docs/*.md
+!/docs/ui-preview/
+/docs/ui-preview/*
+!/docs/ui-preview/agent-chamber.jpg
+
+# This upstream source file is required by the production-asset tests.
+/assets/*
+!/assets/source/
+/assets/source/*
+!/assets/source/brain/
+/assets/source/brain/*
+!/assets/source/brain/brain.glb
+
+# Web source, runtime assets, reproducible configuration, and maintained tests.
+/web/*
+!/web/.gitignore
+!/web/index.html
+!/web/package.json
+!/web/package-lock.json
+!/web/tsconfig.json
+!/web/vite.config.ts
+!/web/src/
+!/web/public/
+!/web/tests/
+/web/tests/*
+!/web/tests/*.test.mjs
+
+# Research code, frozen configurations, and selected public results.
+/research/*
+!/research/.gitignore
+!/research/*.py
+!/research/requirements.txt
+!/research/configs/
+!/research/results/
+!/research/tests/
+!/research/v2/
+/research/results/*
+!/research/results/*.csv
+!/research/results/analysis.json
+!/research/results/learning-curves.png
+!/research/results/symbol-frequency.png
+
+# Local phase reports, tooling, and generated output.
+**/PHASE_*_REPORT.md
+**/AGENTS.md
+**/.agents/
+**/.codex/
+**/.thumbnails/
+**/.pytest_cache/
+**/.cache/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/*.py[cod]
+**/*.log
+**/*.pt
+**/.env
+**/.env.*
+**/.DS_Store
+**/Thumbs.db

@@ -1,0 +1,4375 @@
+{
+  "source": {
+    "archive_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+    "source_url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+    "sampling_hz": 50,
+    "window_steps": 128,
+    "modalities": [
+      "total_acc",
+      "body_gyro"
+    ],
+    "partitions": {
+      "train": {
+        "original": 7352,
+        "retained": 3680,
+        "exact_half_conflicts": 0
+      },
+      "test": {
+        "original": 2947,
+        "retained": 1475,
+        "exact_half_conflicts": 0
+      }
+    },
+    "subjects": {
+      "train": [
+        1,
+        3,
+        6,
+        7,
+        8,
+        11,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28,
+        30
+      ],
+      "val": [
+        5,
+        14,
+        23,
+        29
+      ],
+      "test": [
+        2,
+        4,
+        9,
+        10,
+        12,
+        13,
+        18,
+        20,
+        24
+      ]
+    },
+    "counts": {
+      "train": 3009,
+      "val": 671,
+      "test": 1475
+    },
+    "mean": [
+      [
+        0.8024306893348694,
+        0.0245002880692482,
+        0.09716948866844177
+      ],
+      [
+        -0.003248517168685794,
+        0.0005618967697955668,
+        0.001039632479660213
+      ]
+    ],
+    "std": [
+      [
+        0.41684648394584656,
+        0.3969288170337677,
+        0.34935474395751953
+      ],
+      [
+        0.41062986850738525,
+        0.3466273844242096,
+        0.2408546358346939
+      ]
+    ]
+  },
+  "protocol_source_sha256": {
+    "__init__.py": "f0551f55c3e24beec13d51b86ff46718f4cf21a648f598712a3aa340d7ca1077",
+    "cli.py": "56c08d6785d2bc7b2db7069098aa16cf3f076a92737239a554ad22b6fa1fb0e9",
+    "data.py": "6609b497a7844d57e5d06d2344455d98e0a391e66a9c935a1fc56fa01885363a",
+    "experiment.py": "703cceb53b0c317cee9e3dc94196d1f236a0b3e0459ddf181c1b6b19873dfc89",
+    "export.py": "67bdc5138770bebe52ee6e4aca924f70338ba2ddcc72a669924a992dd9c50c76",
+    "models.py": "107e9fb76512845c510bfef78c3fac9e49e2eaae1fedbc91d16504d21cfcb0ad"
+  },
+  "bootstrap_replicates": 6000,
+  "effects": [
+    {
+      "channel": "main",
+      "group": "all",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.4153081304561002,
+      "seed_sd": 0.05391151566535658,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "all",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.25787114105782816,
+      "seed_sd": 0.0024848851297111546,
+      "learned_minus_condition": 0.157436989398272,
+      "difference_ci_low": 0.11692816371983263,
+      "difference_ci_high": 0.21484982620066584,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "all",
+      "condition": "random",
+      "accuracy_subject_macro": 0.2595981489505743,
+      "seed_sd": 0.004385763602998663,
+      "learned_minus_condition": 0.1557099815055258,
+      "difference_ci_low": 0.12069925809597519,
+      "difference_ci_high": 0.2096919945936386,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "all",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.25619669106663656,
+      "seed_sd": 0.002705545687872244,
+      "learned_minus_condition": 0.1591114393894635,
+      "difference_ci_low": 0.1246921333690843,
+      "difference_ci_high": 0.21584906102801385,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "all",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.2533782719956408,
+      "seed_sd": 0.004467370865198265,
+      "learned_minus_condition": 0.16192985846045935,
+      "difference_ci_low": 0.12691849837117336,
+      "difference_ci_high": 0.2193189273652795,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "all",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.39837318611471695,
+      "seed_sd": 0.027227968523603117,
+      "learned_minus_condition": 0.01693494434138319,
+      "difference_ci_low": -0.0019243688878586797,
+      "difference_ci_high": 0.04536441299507579,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "acc-to-gyro",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.4118537129093352,
+      "seed_sd": 0.04702337105496918,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "acc-to-gyro",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.2501277152142019,
+      "seed_sd": 0.0019220012498895988,
+      "learned_minus_condition": 0.16172599769513327,
+      "difference_ci_low": 0.12157350726845535,
+      "difference_ci_high": 0.21267461976609825,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "acc-to-gyro",
+      "condition": "random",
+      "accuracy_subject_macro": 0.2594742580140352,
+      "seed_sd": 0.004253178061869404,
+      "learned_minus_condition": 0.15237945489529997,
+      "difference_ci_low": 0.11799310255232288,
+      "difference_ci_high": 0.19845208135662118,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "acc-to-gyro",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2568626281244043,
+      "seed_sd": 0.002210573758007706,
+      "learned_minus_condition": 0.15499108478493084,
+      "difference_ci_low": 0.12173487070297605,
+      "difference_ci_high": 0.20343238588350404,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "acc-to-gyro",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.253590077441433,
+      "seed_sd": 0.001038199551943287,
+      "learned_minus_condition": 0.15826363546790215,
+      "difference_ci_low": 0.12340546118180627,
+      "difference_ci_high": 0.20876299551048963,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "acc-to-gyro",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.3917344048530093,
+      "seed_sd": 0.013612773310019605,
+      "learned_minus_condition": 0.020119308056325863,
+      "difference_ci_low": -0.004190411557654286,
+      "difference_ci_high": 0.055825994476187385,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "gyro-to-acc",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.418762548002865,
+      "seed_sd": 0.06207193810552822,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "gyro-to-acc",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.2656145669014543,
+      "seed_sd": 0.004299182615914634,
+      "learned_minus_condition": 0.15314798110141079,
+      "difference_ci_low": 0.10390220268223295,
+      "difference_ci_high": 0.21741782934027656,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "gyro-to-acc",
+      "condition": "random",
+      "accuracy_subject_macro": 0.25972203988711345,
+      "seed_sd": 0.005034544386653453,
+      "learned_minus_condition": 0.15904050811575163,
+      "difference_ci_low": 0.11686326443820277,
+      "difference_ci_high": 0.2216864855828313,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "gyro-to-acc",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2555307540088688,
+      "seed_sd": 0.005738600819123877,
+      "learned_minus_condition": 0.16323179399399626,
+      "difference_ci_low": 0.1222184567581107,
+      "difference_ci_high": 0.2300321417708091,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "gyro-to-acc",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.25316646654984853,
+      "seed_sd": 0.00996766701905449,
+      "learned_minus_condition": 0.1655960814530165,
+      "difference_ci_low": 0.12720204879962776,
+      "difference_ci_high": 0.23057526368556922,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "gyro-to-acc",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.40501196737642453,
+      "seed_sd": 0.04189716275801284,
+      "learned_minus_condition": 0.013750580626440526,
+      "difference_ci_low": -0.0036322441807797898,
+      "difference_ci_high": 0.03435051475632365,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "easy",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.5409147944376115,
+      "seed_sd": 0.05658197433999612,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "easy",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.26690384506549286,
+      "seed_sd": 0.004292760364728414,
+      "learned_minus_condition": 0.2740109493721186,
+      "difference_ci_low": 0.22651949380344427,
+      "difference_ci_high": 0.3381566982043583,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "easy",
+      "condition": "random",
+      "accuracy_subject_macro": 0.26179609609318405,
+      "seed_sd": 0.0055268865033677814,
+      "learned_minus_condition": 0.2791186983444274,
+      "difference_ci_low": 0.24030263006092198,
+      "difference_ci_high": 0.33469305747766365,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "easy",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2590180089398853,
+      "seed_sd": 0.0021257753113328435,
+      "learned_minus_condition": 0.2818967854977262,
+      "difference_ci_low": 0.24292186456437964,
+      "difference_ci_high": 0.342662895252472,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "easy",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.25426123620753893,
+      "seed_sd": 0.00447386572584176,
+      "learned_minus_condition": 0.2866535582300726,
+      "difference_ci_low": 0.24910615478678505,
+      "difference_ci_high": 0.3477147694661847,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "easy",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.5186869594113396,
+      "seed_sd": 0.022948303862091547,
+      "learned_minus_condition": 0.022227835026271927,
+      "difference_ci_low": -0.002918352203521332,
+      "difference_ci_high": 0.05894765404743431,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "hard",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.2897014664745887,
+      "seed_sd": 0.05132303076405398,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "hard",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.2488384370501633,
+      "seed_sd": 0.0010221048624796808,
+      "learned_minus_condition": 0.040863029424425386,
+      "difference_ci_low": 0.004040628569186614,
+      "difference_ci_high": 0.09464860843469106,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "hard",
+      "condition": "random",
+      "accuracy_subject_macro": 0.25740020180796447,
+      "seed_sd": 0.004873603816980402,
+      "learned_minus_condition": 0.03230126466662423,
+      "difference_ci_low": -0.0030753194523959544,
+      "difference_ci_high": 0.08494614755301949,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "hard",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2533753731933878,
+      "seed_sd": 0.0032888119539291653,
+      "learned_minus_condition": 0.0363260932812009,
+      "difference_ci_low": 0.0025703391929099415,
+      "difference_ci_high": 0.09066749334730881,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "hard",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.25249530778374263,
+      "seed_sd": 0.0044609256043626104,
+      "learned_minus_condition": 0.037206158690846085,
+      "difference_ci_low": 0.001631071887704472,
+      "difference_ci_high": 0.09246839408397622,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "main",
+      "group": "hard",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.27805941281809426,
+      "seed_sd": 0.03151701297683747,
+      "learned_minus_condition": 0.011642053656494443,
+      "difference_ci_low": -0.0038260706489562026,
+      "difference_ci_high": 0.03287793382549487,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "all",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.38075879764155685,
+      "seed_sd": 0.006618001993943487,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "all",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.25787114105782816,
+      "seed_sd": 0.0024848851297111546,
+      "learned_minus_condition": 0.12288765658372867,
+      "difference_ci_low": 0.11351193035748379,
+      "difference_ci_high": 0.13213049485954936,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "all",
+      "condition": "random",
+      "accuracy_subject_macro": 0.25606643394368384,
+      "seed_sd": 0.0052296981965591115,
+      "learned_minus_condition": 0.12469236369787297,
+      "difference_ci_low": 0.11879804208325818,
+      "difference_ci_high": 0.13082303782837396,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "all",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2560399311880809,
+      "seed_sd": 0.004395390860798739,
+      "learned_minus_condition": 0.12471886645347581,
+      "difference_ci_low": 0.11800762086754553,
+      "difference_ci_high": 0.13169011054135749,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "all",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.2525233488640714,
+      "seed_sd": 0.005145319020787493,
+      "learned_minus_condition": 0.12823544877748538,
+      "difference_ci_low": 0.12243887203691499,
+      "difference_ci_high": 0.1345706818339624,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "all",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.21353342377162202,
+      "seed_sd": 0.004595181204668085,
+      "learned_minus_condition": 0.1672253738699347,
+      "difference_ci_low": 0.16000288571691776,
+      "difference_ci_high": 0.17453981992892764,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "acc-to-gyro",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.3816327261623274,
+      "seed_sd": 0.004189873862186104,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "acc-to-gyro",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.2501277152142019,
+      "seed_sd": 0.0019220012498895988,
+      "learned_minus_condition": 0.13150501094812542,
+      "difference_ci_low": 0.11676990269381074,
+      "difference_ci_high": 0.14427025411109132,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "acc-to-gyro",
+      "condition": "random",
+      "accuracy_subject_macro": 0.25553988605878547,
+      "seed_sd": 0.006717612604091296,
+      "learned_minus_condition": 0.12609284010354194,
+      "difference_ci_low": 0.11712269250362974,
+      "difference_ci_high": 0.13535858095295508,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "acc-to-gyro",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2545556962547518,
+      "seed_sd": 0.0032228148068221838,
+      "learned_minus_condition": 0.12707702990757555,
+      "difference_ci_low": 0.1176691381135615,
+      "difference_ci_high": 0.135419217370317,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "acc-to-gyro",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.25194532763453864,
+      "seed_sd": 0.0033672453918095753,
+      "learned_minus_condition": 0.12968739852778874,
+      "difference_ci_low": 0.1232295430938665,
+      "difference_ci_high": 0.13607997388841392,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "acc-to-gyro",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.2140382661183317,
+      "seed_sd": 0.005433134904017507,
+      "learned_minus_condition": 0.16759446004399564,
+      "difference_ci_low": 0.15624820361947883,
+      "difference_ci_high": 0.17787096669005137,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "gyro-to-acc",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.3798848691207862,
+      "seed_sd": 0.009694373954405542,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "gyro-to-acc",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.2656145669014543,
+      "seed_sd": 0.004299182615914634,
+      "learned_minus_condition": 0.1142703022193319,
+      "difference_ci_low": 0.10185805151063275,
+      "difference_ci_high": 0.12489246061791533,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "gyro-to-acc",
+      "condition": "random",
+      "accuracy_subject_macro": 0.2565929818285822,
+      "seed_sd": 0.0055418269178736206,
+      "learned_minus_condition": 0.123291887292204,
+      "difference_ci_low": 0.11306272265440251,
+      "difference_ci_high": 0.1327757290536227,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "gyro-to-acc",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.25752416612141005,
+      "seed_sd": 0.007115189395873972,
+      "learned_minus_condition": 0.1223607029993761,
+      "difference_ci_low": 0.11410000801436852,
+      "difference_ci_high": 0.13129428440034127,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "gyro-to-acc",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.25310137009360417,
+      "seed_sd": 0.007672703259089266,
+      "learned_minus_condition": 0.12678349902718203,
+      "difference_ci_low": 0.11834397827226315,
+      "difference_ci_high": 0.13567640972180037,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "gyro-to-acc",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.21302858142491238,
+      "seed_sd": 0.005967259289545,
+      "learned_minus_condition": 0.16685628769587382,
+      "difference_ci_low": 0.15592265403862024,
+      "difference_ci_high": 0.1779265559786879,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "easy",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.5060352883460949,
+      "seed_sd": 0.01203607718316517,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "easy",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.26690384506549286,
+      "seed_sd": 0.004292760364728414,
+      "learned_minus_condition": 0.239131443280602,
+      "difference_ci_low": 0.2246220559679556,
+      "difference_ci_high": 0.2546045118118392,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "easy",
+      "condition": "random",
+      "accuracy_subject_macro": 0.2592648436352745,
+      "seed_sd": 0.007285374304435877,
+      "learned_minus_condition": 0.24677044471082038,
+      "difference_ci_low": 0.23916640653072485,
+      "difference_ci_high": 0.25517750870978806,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "easy",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.2595705967167361,
+      "seed_sd": 0.006636496177779766,
+      "learned_minus_condition": 0.2464646916293588,
+      "difference_ci_low": 0.23724066141331843,
+      "difference_ci_high": 0.2563006211926055,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "easy",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.252004150009781,
+      "seed_sd": 0.005080318025808691,
+      "learned_minus_condition": 0.2540311383363139,
+      "difference_ci_low": 0.24526172108124497,
+      "difference_ci_high": 0.264193318992972,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "easy",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.1748045073863929,
+      "seed_sd": 0.003540243288906964,
+      "learned_minus_condition": 0.33123078095970204,
+      "difference_ci_low": 0.32039884425145576,
+      "difference_ci_high": 0.3424181771978553,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "hard",
+      "condition": "learned",
+      "accuracy_subject_macro": 0.2554823069370187,
+      "seed_sd": 0.002251017457761241,
+      "learned_minus_condition": 0.0,
+      "difference_ci_low": 0.0,
+      "difference_ci_high": 0.0,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "hard",
+      "condition": "no_message",
+      "accuracy_subject_macro": 0.2488384370501633,
+      "seed_sd": 0.0010221048624796808,
+      "learned_minus_condition": 0.006643869886855356,
+      "difference_ci_low": -0.0067950690122879605,
+      "difference_ci_high": 0.020379653157292364,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "hard",
+      "condition": "random",
+      "accuracy_subject_macro": 0.2528680242520931,
+      "seed_sd": 0.0034099987810865817,
+      "learned_minus_condition": 0.0026142826849255307,
+      "difference_ci_low": -0.005714095200493875,
+      "difference_ci_high": 0.011981505037460814,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "hard",
+      "condition": "shuffle",
+      "accuracy_subject_macro": 0.25250926565942583,
+      "seed_sd": 0.0022439135625344333,
+      "learned_minus_condition": 0.00297304127759284,
+      "difference_ci_low": -0.005012379884849044,
+      "difference_ci_high": 0.010079405147096794,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "hard",
+      "condition": "within_subject_shuffle",
+      "accuracy_subject_macro": 0.2530425477183618,
+      "seed_sd": 0.005789540768922626,
+      "learned_minus_condition": 0.002439759218656844,
+      "difference_ci_low": -0.006242289524503965,
+      "difference_ci_high": 0.012067595133457207,
+      "participants": 9,
+      "seeds": 3
+    },
+    {
+      "channel": "restricted",
+      "group": "hard",
+      "condition": "corrupt",
+      "accuracy_subject_macro": 0.25226234015685123,
+      "seed_sd": 0.006393232986266306,
+      "learned_minus_condition": 0.0032199667801674305,
+      "difference_ci_low": -0.008568815014686683,
+      "difference_ci_high": 0.015621127920262297,
+      "participants": 9,
+      "seeds": 3
+    }
+  ],
+  "confusion": [
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          196,
+          56,
+          61,
+          56
+        ],
+        [
+          62,
+          178,
+          63,
+          66
+        ],
+        [
+          63,
+          57,
+          200,
+          49
+        ],
+        [
+          52,
+          63,
+          64,
+          189
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          125,
+          71,
+          52,
+          1,
+          0,
+          0
+        ],
+        [
+          53,
+          135,
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          55,
+          61,
+          91,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          114,
+          86,
+          43
+        ],
+        [
+          0,
+          0,
+          0,
+          58,
+          165,
+          47
+        ],
+        [
+          0,
+          0,
+          0,
+          69,
+          66,
+          133
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          97,
+          89,
+          86,
+          97
+        ],
+        [
+          80,
+          103,
+          81,
+          105
+        ],
+        [
+          94,
+          86,
+          95,
+          94
+        ],
+        [
+          77,
+          114,
+          80,
+          97
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          176,
+          64,
+          64,
+          65
+        ],
+        [
+          63,
+          176,
+          67,
+          63
+        ],
+        [
+          62,
+          57,
+          187,
+          63
+        ],
+        [
+          66,
+          51,
+          64,
+          187
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          143,
+          83,
+          21,
+          1,
+          1,
+          0
+        ],
+        [
+          56,
+          154,
+          26,
+          0,
+          0,
+          0
+        ],
+        [
+          62,
+          83,
+          55,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          205,
+          22,
+          17
+        ],
+        [
+          2,
+          2,
+          0,
+          122,
+          86,
+          58
+        ],
+        [
+          0,
+          1,
+          0,
+          152,
+          32,
+          83
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          87,
+          102,
+          88,
+          92
+        ],
+        [
+          105,
+          104,
+          83,
+          77
+        ],
+        [
+          90,
+          98,
+          86,
+          95
+        ],
+        [
+          87,
+          77,
+          104,
+          100
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          207,
+          49,
+          55,
+          58
+        ],
+        [
+          43,
+          220,
+          60,
+          46
+        ],
+        [
+          52,
+          52,
+          226,
+          39
+        ],
+        [
+          50,
+          52,
+          41,
+          225
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          129,
+          79,
+          41,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          132,
+          35,
+          0,
+          0,
+          0
+        ],
+        [
+          57,
+          70,
+          80,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          161,
+          45,
+          38
+        ],
+        [
+          1,
+          1,
+          2,
+          17,
+          222,
+          27
+        ],
+        [
+          0,
+          0,
+          0,
+          63,
+          51,
+          154
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          120,
+          78,
+          90,
+          81
+        ],
+        [
+          80,
+          126,
+          80,
+          83
+        ],
+        [
+          86,
+          83,
+          125,
+          75
+        ],
+        [
+          86,
+          73,
+          83,
+          126
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          231,
+          42,
+          53,
+          43
+        ],
+        [
+          42,
+          230,
+          46,
+          51
+        ],
+        [
+          45,
+          47,
+          237,
+          40
+        ],
+        [
+          53,
+          53,
+          48,
+          214
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          228,
+          9,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          120,
+          66,
+          50,
+          0,
+          0,
+          0
+        ],
+        [
+          105,
+          36,
+          66,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          166,
+          31,
+          46
+        ],
+        [
+          5,
+          3,
+          2,
+          32,
+          193,
+          35
+        ],
+        [
+          0,
+          2,
+          0,
+          41,
+          32,
+          193
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          137,
+          77,
+          83,
+          72
+        ],
+        [
+          83,
+          116,
+          86,
+          84
+        ],
+        [
+          75,
+          74,
+          150,
+          70
+        ],
+        [
+          90,
+          72,
+          77,
+          129
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          177,
+          70,
+          64,
+          58
+        ],
+        [
+          72,
+          180,
+          60,
+          57
+        ],
+        [
+          60,
+          59,
+          198,
+          52
+        ],
+        [
+          62,
+          63,
+          56,
+          187
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          126,
+          77,
+          46,
+          0,
+          0,
+          0
+        ],
+        [
+          48,
+          143,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          63,
+          66,
+          78,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          99,
+          88,
+          56
+        ],
+        [
+          0,
+          0,
+          0,
+          57,
+          157,
+          56
+        ],
+        [
+          0,
+          0,
+          0,
+          62,
+          67,
+          139
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          105,
+          90,
+          79,
+          95
+        ],
+        [
+          84,
+          94,
+          86,
+          105
+        ],
+        [
+          82,
+          106,
+          89,
+          92
+        ],
+        [
+          85,
+          96,
+          99,
+          88
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          180,
+          65,
+          68,
+          56
+        ],
+        [
+          57,
+          193,
+          67,
+          52
+        ],
+        [
+          52,
+          56,
+          212,
+          49
+        ],
+        [
+          61,
+          59,
+          62,
+          186
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          190,
+          53,
+          5,
+          0,
+          0,
+          1
+        ],
+        [
+          92,
+          135,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          96,
+          74,
+          33,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          61,
+          53,
+          130
+        ],
+        [
+          1,
+          0,
+          1,
+          29,
+          87,
+          152
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          265
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          95,
+          113,
+          70,
+          91
+        ],
+        [
+          102,
+          91,
+          79,
+          97
+        ],
+        [
+          86,
+          96,
+          97,
+          90
+        ],
+        [
+          97,
+          84,
+          81,
+          106
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          198,
+          57,
+          59,
+          55
+        ],
+        [
+          73,
+          176,
+          63,
+          57
+        ],
+        [
+          62,
+          64,
+          192,
+          51
+        ],
+        [
+          62,
+          56,
+          54,
+          196
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          168,
+          48,
+          31,
+          1,
+          0,
+          1
+        ],
+        [
+          80,
+          109,
+          46,
+          0,
+          0,
+          1
+        ],
+        [
+          80,
+          49,
+          78,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          118,
+          82,
+          44
+        ],
+        [
+          0,
+          0,
+          0,
+          62,
+          153,
+          55
+        ],
+        [
+          0,
+          0,
+          0,
+          69,
+          63,
+          136
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          83,
+          92,
+          81,
+          113
+        ],
+        [
+          79,
+          96,
+          85,
+          109
+        ],
+        [
+          75,
+          98,
+          101,
+          95
+        ],
+        [
+          95,
+          98,
+          76,
+          99
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          187,
+          61,
+          68,
+          53
+        ],
+        [
+          58,
+          193,
+          66,
+          52
+        ],
+        [
+          56,
+          58,
+          208,
+          47
+        ],
+        [
+          64,
+          57,
+          64,
+          183
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          209,
+          36,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          100,
+          123,
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          106,
+          72,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          39,
+          88,
+          117
+        ],
+        [
+          5,
+          1,
+          0,
+          6,
+          132,
+          126
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          28,
+          239
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          91,
+          94,
+          92,
+          92
+        ],
+        [
+          97,
+          87,
+          87,
+          98
+        ],
+        [
+          91,
+          83,
+          102,
+          93
+        ],
+        [
+          90,
+          80,
+          103,
+          95
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          184,
+          69,
+          58,
+          58
+        ],
+        [
+          64,
+          177,
+          68,
+          60
+        ],
+        [
+          69,
+          53,
+          198,
+          49
+        ],
+        [
+          55,
+          66,
+          68,
+          179
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          137,
+          76,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          63,
+          137,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          74,
+          72,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          84,
+          82,
+          78
+        ],
+        [
+          0,
+          0,
+          0,
+          53,
+          146,
+          71
+        ],
+        [
+          0,
+          0,
+          0,
+          41,
+          65,
+          162
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          101,
+          85,
+          82,
+          101
+        ],
+        [
+          87,
+          100,
+          84,
+          98
+        ],
+        [
+          94,
+          95,
+          92,
+          88
+        ],
+        [
+          83,
+          96,
+          99,
+          90
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          195,
+          55,
+          62,
+          57
+        ],
+        [
+          63,
+          175,
+          79,
+          52
+        ],
+        [
+          60,
+          69,
+          195,
+          45
+        ],
+        [
+          68,
+          68,
+          45,
+          187
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          177,
+          42,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          86,
+          94,
+          56,
+          0,
+          0,
+          0
+        ],
+        [
+          80,
+          36,
+          91,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          81,
+          132,
+          30
+        ],
+        [
+          3,
+          1,
+          2,
+          15,
+          238,
+          11
+        ],
+        [
+          0,
+          2,
+          0,
+          73,
+          122,
+          71
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          101,
+          95,
+          93,
+          80
+        ],
+        [
+          76,
+          88,
+          104,
+          101
+        ],
+        [
+          99,
+          87,
+          94,
+          89
+        ],
+        [
+          98,
+          92,
+          84,
+          94
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          196,
+          56,
+          65,
+          52
+        ],
+        [
+          65,
+          169,
+          69,
+          66
+        ],
+        [
+          68,
+          58,
+          192,
+          51
+        ],
+        [
+          45,
+          72,
+          57,
+          194
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          123,
+          48,
+          78,
+          0,
+          0,
+          0
+        ],
+        [
+          53,
+          101,
+          82,
+          0,
+          0,
+          0
+        ],
+        [
+          43,
+          36,
+          128,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          110,
+          83,
+          46
+        ],
+        [
+          0,
+          0,
+          3,
+          61,
+          156,
+          50
+        ],
+        [
+          1,
+          0,
+          1,
+          64,
+          69,
+          133
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          92,
+          94,
+          84,
+          99
+        ],
+        [
+          78,
+          95,
+          94,
+          102
+        ],
+        [
+          96,
+          88,
+          95,
+          90
+        ],
+        [
+          83,
+          100,
+          98,
+          87
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          178,
+          67,
+          67,
+          57
+        ],
+        [
+          68,
+          164,
+          72,
+          65
+        ],
+        [
+          60,
+          63,
+          192,
+          54
+        ],
+        [
+          61,
+          68,
+          60,
+          179
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          93,
+          110,
+          35,
+          7,
+          4,
+          0
+        ],
+        [
+          30,
+          173,
+          33,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          104,
+          62,
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          101,
+          138,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          14,
+          253,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          107,
+          129,
+          31
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "candidate_slot",
+      "counts": [
+        [
+          104,
+          97,
+          86,
+          82
+        ],
+        [
+          82,
+          93,
+          87,
+          107
+        ],
+        [
+          99,
+          85,
+          89,
+          96
+        ],
+        [
+          89,
+          93,
+          92,
+          94
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "type": "activity",
+      "counts": [
+        [
+          249,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          270,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          268
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 6,
+      "message_entropy_bits": 1.5792350536487567,
+      "symbol_counts": [
+        779,
+        707,
+        1464,
+        0,
+        694,
+        1,
+        470,
+        310
+      ],
+      "counts_by_position": [
+        [
+          779,
+          695,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          769,
+          0,
+          694,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          695,
+          0,
+          0,
+          0,
+          470,
+          310
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 6,
+      "message_entropy_bits": 1.5792350536487567,
+      "symbol_counts": [
+        779,
+        707,
+        1464,
+        0,
+        694,
+        1,
+        470,
+        310
+      ],
+      "counts_by_position": [
+        [
+          779,
+          695,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          769,
+          0,
+          694,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          695,
+          0,
+          0,
+          0,
+          470,
+          310
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 12,
+      "message_entropy_bits": 1.9934029609416886,
+      "symbol_counts": [
+        511,
+        132,
+        1362,
+        121,
+        1566,
+        730,
+        0,
+        3
+      ],
+      "counts_by_position": [
+        [
+          510,
+          19,
+          0,
+          121,
+          764,
+          58,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          672,
+          0,
+          802,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          113,
+          690,
+          0,
+          0,
+          672,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 12,
+      "message_entropy_bits": 1.9934029609416886,
+      "symbol_counts": [
+        511,
+        132,
+        1362,
+        121,
+        1566,
+        730,
+        0,
+        3
+      ],
+      "counts_by_position": [
+        [
+          510,
+          19,
+          0,
+          121,
+          764,
+          58,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          672,
+          0,
+          802,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          113,
+          690,
+          0,
+          0,
+          672,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 8,
+      "message_entropy_bits": 1.8548269857691744,
+      "symbol_counts": [
+        527,
+        665,
+        914,
+        706,
+        312,
+        0,
+        608,
+        693
+      ],
+      "counts_by_position": [
+        [
+          527,
+          0,
+          704,
+          0,
+          244,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          665,
+          36,
+          706,
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          174,
+          0,
+          0,
+          0,
+          608,
+          693
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 8,
+      "message_entropy_bits": 1.8548269857691744,
+      "symbol_counts": [
+        527,
+        665,
+        914,
+        706,
+        312,
+        0,
+        608,
+        693
+      ],
+      "counts_by_position": [
+        [
+          527,
+          0,
+          704,
+          0,
+          244,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          665,
+          36,
+          706,
+          68,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          174,
+          0,
+          0,
+          0,
+          608,
+          693
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 8,
+      "message_entropy_bits": 2.02423526333793,
+      "symbol_counts": [
+        3,
+        1125,
+        973,
+        133,
+        722,
+        1101,
+        0,
+        368
+      ],
+      "counts_by_position": [
+        [
+          0,
+          620,
+          0,
+          133,
+          722,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          709,
+          0,
+          0,
+          398,
+          0,
+          368
+        ],
+        [
+          3,
+          505,
+          264,
+          0,
+          0,
+          703,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 8,
+      "message_entropy_bits": 2.02423526333793,
+      "symbol_counts": [
+        3,
+        1125,
+        973,
+        133,
+        722,
+        1101,
+        0,
+        368
+      ],
+      "counts_by_position": [
+        [
+          0,
+          620,
+          0,
+          133,
+          722,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          709,
+          0,
+          0,
+          398,
+          0,
+          368
+        ],
+        [
+          3,
+          505,
+          264,
+          0,
+          0,
+          703,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 5,
+      "message_entropy_bits": 1.5451066442799146,
+      "symbol_counts": [
+        311,
+        1476,
+        781,
+        464,
+        5,
+        694,
+        694,
+        0
+      ],
+      "counts_by_position": [
+        [
+          311,
+          695,
+          0,
+          464,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          781,
+          0,
+          0,
+          0,
+          0,
+          694,
+          0
+        ],
+        [
+          0,
+          0,
+          781,
+          0,
+          0,
+          694,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 7,
+      "unique_messages": 5,
+      "message_entropy_bits": 1.5451066442799146,
+      "symbol_counts": [
+        311,
+        1476,
+        781,
+        464,
+        5,
+        694,
+        694,
+        0
+      ],
+      "counts_by_position": [
+        [
+          311,
+          695,
+          0,
+          464,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          781,
+          0,
+          0,
+          0,
+          0,
+          694,
+          0
+        ],
+        [
+          0,
+          0,
+          781,
+          0,
+          0,
+          694,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 6,
+      "unique_messages": 8,
+      "message_entropy_bits": 1.291336981378527,
+      "symbol_counts": [
+        0,
+        6,
+        783,
+        34,
+        693,
+        1316,
+        1593,
+        0
+      ],
+      "counts_by_position": [
+        [
+          0,
+          6,
+          0,
+          0,
+          693,
+          0,
+          776,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34,
+          0,
+          655,
+          786,
+          0
+        ],
+        [
+          0,
+          0,
+          783,
+          0,
+          0,
+          661,
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 3,
+      "vocabulary": 8,
+      "vocabulary_used": 6,
+      "unique_messages": 8,
+      "message_entropy_bits": 1.291336981378527,
+      "symbol_counts": [
+        0,
+        6,
+        783,
+        34,
+        693,
+        1316,
+        1593,
+        0
+      ],
+      "counts_by_position": [
+        [
+          0,
+          6,
+          0,
+          0,
+          693,
+          0,
+          776,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34,
+          0,
+          655,
+          786,
+          0
+        ],
+        [
+          0,
+          0,
+          783,
+          0,
+          0,
+          661,
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9974889746089735,
+      "symbol_counts": [
+        0,
+        694,
+        0,
+        781
+      ],
+      "counts_by_position": [
+        [
+          0,
+          694,
+          0,
+          781
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9974889746089735,
+      "symbol_counts": [
+        0,
+        694,
+        0,
+        781
+      ],
+      "counts_by_position": [
+        [
+          0,
+          694,
+          0,
+          781
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9981341775041117,
+      "symbol_counts": [
+        775,
+        0,
+        0,
+        700
+      ],
+      "counts_by_position": [
+        [
+          775,
+          0,
+          0,
+          700
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9981341775041117,
+      "symbol_counts": [
+        775,
+        0,
+        0,
+        700
+      ],
+      "counts_by_position": [
+        [
+          775,
+          0,
+          0,
+          700
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9973721271396585,
+      "symbol_counts": [
+        782,
+        0,
+        693,
+        0
+      ],
+      "counts_by_position": [
+        [
+          782,
+          0,
+          693,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9973721271396585,
+      "symbol_counts": [
+        782,
+        0,
+        693,
+        0
+      ],
+      "counts_by_position": [
+        [
+          782,
+          0,
+          693,
+          0
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9983279662635431,
+      "symbol_counts": [
+        773,
+        0,
+        0,
+        702
+      ],
+      "counts_by_position": [
+        [
+          773,
+          0,
+          0,
+          702
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9983279662635431,
+      "symbol_counts": [
+        773,
+        0,
+        0,
+        702
+      ],
+      "counts_by_position": [
+        [
+          773,
+          0,
+          0,
+          702
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9973721271396585,
+      "symbol_counts": [
+        693,
+        0,
+        0,
+        782
+      ],
+      "counts_by_position": [
+        [
+          693,
+          0,
+          0,
+          782
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "acc-to-gyro",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9973721271396585,
+      "symbol_counts": [
+        693,
+        0,
+        0,
+        782
+      ],
+      "counts_by_position": [
+        [
+          693,
+          0,
+          0,
+          782
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "easy",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9952996896742967,
+      "symbol_counts": [
+        797,
+        0,
+        0,
+        678
+      ],
+      "counts_by_position": [
+        [
+          797,
+          0,
+          0,
+          678
+        ]
+      ]
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "direction": "gyro-to-acc",
+      "distractors": "hard",
+      "examples": 1475,
+      "message_length": 1,
+      "vocabulary": 4,
+      "vocabulary_used": 2,
+      "unique_messages": 2,
+      "message_entropy_bits": 0.9952996896742967,
+      "symbol_counts": [
+        797,
+        0,
+        0,
+        678
+      ],
+      "counts_by_position": [
+        [
+          797,
+          0,
+          0,
+          678
+        ]
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "channel": "main",
+      "seed": 17,
+      "run": {
+        "channel": "main",
+        "vocabulary": 8,
+        "length": 3,
+        "seed": 17,
+        "config": {
+          "validation_subjects": [
+            5,
+            14,
+            23,
+            29
+          ],
+          "episode_seed": 81701,
+          "main_seeds": [
+            17,
+            41,
+            73
+          ],
+          "channels": {
+            "main": [
+              8,
+              3
+            ],
+            "restricted": [
+              4,
+              1
+            ]
+          },
+          "epochs": 16,
+          "patience": 6,
+          "batch_size": 128,
+          "lr": 0.002,
+          "cpu_threads": 1,
+          "control_replicates": 8,
+          "bootstrap_replicates": 6000
+        },
+        "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+        "device": "cpu",
+        "torch": "2.4.0+cpu"
+      },
+      "training": {
+        "epochs": 7,
+        "best_epoch": 1,
+        "best_val_accuracy": 0.38226527570789864,
+        "checkpoint_sha256": "9b91dec37498d23651f9fa6858358d043157059b8f57eff7369b825910150192"
+      },
+      "evaluation": {
+        "checkpoint_sha256": "9b91dec37498d23651f9fa6858358d043157059b8f57eff7369b825910150192",
+        "no_message_sha256": "7505786af40d53513b033e1d5685a511c1e7c2ee1ae395c1c48b65a648abc53e",
+        "episode_seed": 81701,
+        "control_replicates": 8,
+        "artifact_sha256": "eac782fb1f1e98ada9877b4c49a840d71c0ef2d9d440b0a947986315a657c3da"
+      },
+      "no_message_training": {
+        "epochs": 11,
+        "best_epoch": 5,
+        "best_val_accuracy": 0.2619225037257824,
+        "checkpoint_sha256": "7505786af40d53513b033e1d5685a511c1e7c2ee1ae395c1c48b65a648abc53e"
+      }
+    },
+    {
+      "channel": "main",
+      "seed": 41,
+      "run": {
+        "channel": "main",
+        "vocabulary": 8,
+        "length": 3,
+        "seed": 41,
+        "config": {
+          "validation_subjects": [
+            5,
+            14,
+            23,
+            29
+          ],
+          "episode_seed": 81701,
+          "main_seeds": [
+            17,
+            41,
+            73
+          ],
+          "channels": {
+            "main": [
+              8,
+              3
+            ],
+            "restricted": [
+              4,
+              1
+            ]
+          },
+          "epochs": 16,
+          "patience": 6,
+          "batch_size": 128,
+          "lr": 0.002,
+          "cpu_threads": 1,
+          "control_replicates": 8,
+          "bootstrap_replicates": 6000
+        },
+        "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+        "device": "cpu",
+        "torch": "2.4.0+cpu"
+      },
+      "training": {
+        "epochs": 16,
+        "best_epoch": 11,
+        "best_val_accuracy": 0.4593889716840536,
+        "checkpoint_sha256": "6057d97630a52f6ca4e343edbd38dba7ffb0781aed7bfe7c82bc09bdb4265f27"
+      },
+      "evaluation": {
+        "checkpoint_sha256": "6057d97630a52f6ca4e343edbd38dba7ffb0781aed7bfe7c82bc09bdb4265f27",
+        "no_message_sha256": "04626f2098832e8b65eeb04c0dafde09f797bb241049c9963c6a804efbbfd268",
+        "episode_seed": 81701,
+        "control_replicates": 8,
+        "artifact_sha256": "8e1f448007143acf2448a623ea04f2921688cb361a6c5e7deec451a54f860010"
+      },
+      "no_message_training": {
+        "epochs": 16,
+        "best_epoch": 10,
+        "best_val_accuracy": 0.2667660208643815,
+        "checkpoint_sha256": "04626f2098832e8b65eeb04c0dafde09f797bb241049c9963c6a804efbbfd268"
+      }
+    },
+    {
+      "channel": "main",
+      "seed": 73,
+      "run": {
+        "channel": "main",
+        "vocabulary": 8,
+        "length": 3,
+        "seed": 73,
+        "config": {
+          "validation_subjects": [
+            5,
+            14,
+            23,
+            29
+          ],
+          "episode_seed": 81701,
+          "main_seeds": [
+            17,
+            41,
+            73
+          ],
+          "channels": {
+            "main": [
+              8,
+              3
+            ],
+            "restricted": [
+              4,
+              1
+            ]
+          },
+          "epochs": 16,
+          "patience": 6,
+          "batch_size": 128,
+          "lr": 0.002,
+          "cpu_threads": 1,
+          "control_replicates": 8,
+          "bootstrap_replicates": 6000
+        },
+        "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+        "device": "cpu",
+        "torch": "2.4.0+cpu"
+      },
+      "training": {
+        "epochs": 8,
+        "best_epoch": 2,
+        "best_val_accuracy": 0.37928464977645304,
+        "checkpoint_sha256": "e0f4050e8af65be2345f6c3d32c7cd97977088124e23e45a13c17f74a44f141a"
+      },
+      "evaluation": {
+        "checkpoint_sha256": "e0f4050e8af65be2345f6c3d32c7cd97977088124e23e45a13c17f74a44f141a",
+        "no_message_sha256": "aded4c0b2590abbecada321c9e7df79b5940ea8f34d86268ac17ad0c63290e62",
+        "episode_seed": 81701,
+        "control_replicates": 8,
+        "artifact_sha256": "2bcfe8e379213ec1ec0e6869f4bd77e4e1df98df02d62774c35e157ad92112ca"
+      },
+      "no_message_training": {
+        "epochs": 7,
+        "best_epoch": 1,
+        "best_val_accuracy": 0.2626676602086438,
+        "checkpoint_sha256": "aded4c0b2590abbecada321c9e7df79b5940ea8f34d86268ac17ad0c63290e62"
+      }
+    },
+    {
+      "channel": "restricted",
+      "seed": 17,
+      "run": {
+        "channel": "restricted",
+        "vocabulary": 4,
+        "length": 1,
+        "seed": 17,
+        "config": {
+          "validation_subjects": [
+            5,
+            14,
+            23,
+            29
+          ],
+          "episode_seed": 81701,
+          "main_seeds": [
+            17,
+            41,
+            73
+          ],
+          "channels": {
+            "main": [
+              8,
+              3
+            ],
+            "restricted": [
+              4,
+              1
+            ]
+          },
+          "epochs": 16,
+          "patience": 6,
+          "batch_size": 128,
+          "lr": 0.002,
+          "cpu_threads": 1,
+          "control_replicates": 8,
+          "bootstrap_replicates": 6000
+        },
+        "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+        "device": "cpu",
+        "torch": "2.4.0+cpu"
+      },
+      "training": {
+        "epochs": 8,
+        "best_epoch": 2,
+        "best_val_accuracy": 0.38114754098360654,
+        "checkpoint_sha256": "07925f4069a5582ae25c3f519b2ce3fcaf55a620a1ecf1d329f3b58bdfd163ea"
+      },
+      "evaluation": {
+        "checkpoint_sha256": "07925f4069a5582ae25c3f519b2ce3fcaf55a620a1ecf1d329f3b58bdfd163ea",
+        "no_message_sha256": "7505786af40d53513b033e1d5685a511c1e7c2ee1ae395c1c48b65a648abc53e",
+        "episode_seed": 81701,
+        "control_replicates": 8,
+        "artifact_sha256": "b5b4c297027d8b0931796a78824fd81173f202f691ed7aaff583df2eb4af06f1"
+      },
+      "no_message_training": {
+        "epochs": 11,
+        "best_epoch": 5,
+        "best_val_accuracy": 0.2619225037257824,
+        "checkpoint_sha256": "7505786af40d53513b033e1d5685a511c1e7c2ee1ae395c1c48b65a648abc53e"
+      }
+    },
+    {
+      "channel": "restricted",
+      "seed": 41,
+      "run": {
+        "channel": "restricted",
+        "vocabulary": 4,
+        "length": 1,
+        "seed": 41,
+        "config": {
+          "validation_subjects": [
+            5,
+            14,
+            23,
+            29
+          ],
+          "episode_seed": 81701,
+          "main_seeds": [
+            17,
+            41,
+            73
+          ],
+          "channels": {
+            "main": [
+              8,
+              3
+            ],
+            "restricted": [
+              4,
+              1
+            ]
+          },
+          "epochs": 16,
+          "patience": 6,
+          "batch_size": 128,
+          "lr": 0.002,
+          "cpu_threads": 1,
+          "control_replicates": 8,
+          "bootstrap_replicates": 6000
+        },
+        "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+        "device": "cpu",
+        "torch": "2.4.0+cpu"
+      },
+      "training": {
+        "epochs": 9,
+        "best_epoch": 3,
+        "best_val_accuracy": 0.37779433681073027,
+        "checkpoint_sha256": "dc514c80a2696d10772c587a3bc118a7d69aca4a4662f39fab8f32b73ec0dbc6"
+      },
+      "evaluation": {
+        "checkpoint_sha256": "dc514c80a2696d10772c587a3bc118a7d69aca4a4662f39fab8f32b73ec0dbc6",
+        "no_message_sha256": "04626f2098832e8b65eeb04c0dafde09f797bb241049c9963c6a804efbbfd268",
+        "episode_seed": 81701,
+        "control_replicates": 8,
+        "artifact_sha256": "44c5bfb68648333e2e7e0afc6b1f77324da5c6608c5b8a5d439a658ecf5330de"
+      },
+      "no_message_training": {
+        "epochs": 16,
+        "best_epoch": 10,
+        "best_val_accuracy": 0.2667660208643815,
+        "checkpoint_sha256": "04626f2098832e8b65eeb04c0dafde09f797bb241049c9963c6a804efbbfd268"
+      }
+    },
+    {
+      "channel": "restricted",
+      "seed": 73,
+      "run": {
+        "channel": "restricted",
+        "vocabulary": 4,
+        "length": 1,
+        "seed": 73,
+        "config": {
+          "validation_subjects": [
+            5,
+            14,
+            23,
+            29
+          ],
+          "episode_seed": 81701,
+          "main_seeds": [
+            17,
+            41,
+            73
+          ],
+          "channels": {
+            "main": [
+              8,
+              3
+            ],
+            "restricted": [
+              4,
+              1
+            ]
+          },
+          "epochs": 16,
+          "patience": 6,
+          "batch_size": 128,
+          "lr": 0.002,
+          "cpu_threads": 1,
+          "control_replicates": 8,
+          "bootstrap_replicates": 6000
+        },
+        "prepared_sha256": "e1ac3476291e133d2a7fcd8ea0b458d748d1df99e28f24bd40de64b69f9a02b2",
+        "device": "cpu",
+        "torch": "2.4.0+cpu"
+      },
+      "training": {
+        "epochs": 7,
+        "best_epoch": 1,
+        "best_val_accuracy": 0.39157973174366617,
+        "checkpoint_sha256": "a1dae7e05a87ac085a5869982ac212048bb0b84361f1611cd7ccfa49efbb1c2c"
+      },
+      "evaluation": {
+        "checkpoint_sha256": "a1dae7e05a87ac085a5869982ac212048bb0b84361f1611cd7ccfa49efbb1c2c",
+        "no_message_sha256": "aded4c0b2590abbecada321c9e7df79b5940ea8f34d86268ac17ad0c63290e62",
+        "episode_seed": 81701,
+        "control_replicates": 8,
+        "artifact_sha256": "8d6aee6f7c747f9032004484b714523ac848ca9adef84482dc36f59e2f37c10f"
+      },
+      "no_message_training": {
+        "epochs": 7,
+        "best_epoch": 1,
+        "best_val_accuracy": 0.2626676602086438,
+        "checkpoint_sha256": "aded4c0b2590abbecada321c9e7df79b5940ea8f34d86268ac17ad0c63290e62"
+      }
+    }
+  ]
+}
