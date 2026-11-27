@@ -80,3 +80,37 @@ test('a terminal outcome requires an explicit reset before another episode', asy
   await readScriptedRun(response([header, first, last, reset, finishedAgain, { type: 'end', count: 4 }]),
     'solo', 'detour', () => {});
 });
+
+
+test('live playback requires actual policy provenance and preserves a blocked decision', async () => {
+  const live = { ...header, source: 'live-policy', policy: 'Random navigation baseline', seed: 17 };
+  const blocked = { ...first, frame: { ...first.frame, sequence: 1, label: 'Move blocked' } };
+  const finish = { ...last, frame: { ...last.frame, sequence: 2 } };
+  const events = [];
+  await readScriptedRun(response([live, first, blocked, finish, { ...end, count: 3 }]),
+    'solo', 'detour', event => events.push(event), undefined, true);
+  assert.equal(events[2].frame.label, 'Move blocked');
+  assert.deepEqual(events[2].frame.actors, events[1].frame.actors);
+  await assert.rejects(readScriptedRun(response([header, first, last, end]),
+    'solo', 'detour', () => {}, undefined, true), /live policy/i);
+});
+
+
+test('agent identity and paired head provenance are attached to the matching live case', async () => {
+  const solo = { ...header, source: 'inference-generated', checkpoint: 'b'.repeat(64), seed: 18,
+    policy: 'Agent 2', map: 'solo-evaluation-02', agentId: 2, case: 'agent-2-live',
+    cases: [{ id: 'agent-2-live', label: 'Agent 2' }] };
+  const pair = { ...header, source: 'inference-generated', checkpoint: 'c'.repeat(64), seed: 17,
+    policy: 'Agent 1 + Agent 2', trainingSeed: 41, scenario: 'communication', case: 'agent-pair-erased',
+    cases: [{ id: 'agent-pair-erased', label: 'Erased channel' }] };
+  for (const record of [solo, pair]) {
+    const events = [];
+    await readScriptedRun(response([record, first, last, end]), record.scenario, record.case,
+      event => events.push(event), undefined, true);
+    assert.deepEqual(events[0], record);
+  }
+  await assert.rejects(readScriptedRun(response([{ ...solo, agentId: 1 }, first, last, end]),
+    'solo', solo.case, () => {}), /header/i);
+  await assert.rejects(readScriptedRun(response([{ ...pair, trainingSeed: undefined }, first, last, end]),
+    pair.scenario, pair.case, () => {}), /header/i);
+});

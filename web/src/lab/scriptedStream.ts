@@ -4,12 +4,27 @@ import type { Cell, Marker, ScenarioBoard, ScenarioFrame } from './scenarios.ts'
 export interface ScriptedFrame extends ScenarioFrame {
   status: 'running' | 'success' | 'timeout' | 'correct' | 'incorrect' | 'complete';
   score: { value: number; unit: string };
+  navigation?: { moves: number; blockedMoves: number; shortestPath: number };
+}
+
+export function checkpointCase(id?: string): boolean {
+  return id === 'agent-1-live' || id === 'agent-2-live' || Boolean(id?.startsWith('agent-pair-'));
 }
 
 export interface ScriptedHeader {
   type: 'start';
   version: 1;
-  source: 'scripted';
+  source: 'scripted' | 'inference-generated' | 'live-policy';
+  policy?: string;
+  seed?: number;
+  checkpoint?: string;
+  agentId?: 1 | 2;
+  trainingSeed?: number;
+  partnerSeed?: number;
+  partnerCheckpoint?: string;
+  observationProtocol?: string;
+  roleOrderReversed?: boolean;
+  map?: string;
   scenario: string;
   case: string;
   condition: string;
@@ -73,7 +88,34 @@ export function readRuleCases(item: unknown, scenario: string): RuleCase[] {
 }
 
 function isHeader(item: Record<string, unknown>, scenario: string, caseId?: string): item is Record<string, unknown> & ScriptedHeader {
-  return item.type === 'start' && item.version === 1 && item.source === 'scripted' && item.scenario === scenario &&
+  const seed = (value: unknown) => typeof value === 'number' &&
+    Number.isInteger(value) && value >= 0 && value <= 2147483647;
+  const soloModel = scenario === 'solo' &&
+    ((item.case === 'agent-1-live' && item.agentId === 1) || (item.case === 'agent-2-live' && item.agentId === 2)) &&
+    text(item.map);
+  const originalPairCases = {
+    cooperation: ['agent-pair-cooperation', 'agent-pair-cooperation-swapped'],
+    communication: ['agent-pair-clean', 'agent-pair-erased'],
+  };
+  const observationCases = {
+    cooperation: ['agent-pair-self-assigned', 'agent-pair-self-assigned-swapped'],
+    communication: ['agent-pair-cross-clean', 'agent-pair-cross-erased', 'agent-pair-new-layout'],
+    presence: ['agent-pair-presence-responsive', 'agent-pair-presence-yoked', 'agent-pair-presence-inert'],
+    modeling: ['agent-pair-modeling-change', 'agent-pair-modeling-unchanged'],
+  };
+  const caseKey = typeof item.case === 'string' ? item.case : '';
+  const crossRun = caseKey === 'agent-pair-cross-clean' || caseKey === 'agent-pair-cross-erased';
+  const observation = observationCases[scenario as keyof typeof observationCases]?.includes(caseKey) &&
+    digest(item.observationProtocol) &&
+    (!crossRun || (seed(item.partnerSeed) && item.partnerSeed !== item.trainingSeed && digest(item.partnerCheckpoint))) &&
+    (item.roleOrderReversed === undefined || (scenario === 'presence' && item.roleOrderReversed === true));
+  const pairModel = seed(item.trainingSeed) &&
+    (originalPairCases[scenario as keyof typeof originalPairCases]?.includes(caseKey) || observation);
+  const validSource = checkpointCase(typeof item.case === 'string' ? item.case : undefined)
+    ? item.source === 'inference-generated' && digest(item.checkpoint) && text(item.policy) &&
+      seed(item.seed) && (soloModel || pairModel)
+    : item.source === 'scripted' || (item.source === 'live-policy' && text(item.policy) && seed(item.seed));
+  return item.type === 'start' && item.version === 1 && validSource && item.scenario === scenario &&
     text(item.case) && (caseId === undefined || item.case === caseId) && text(item.condition) &&
     digest(item.manifest) &&
     object(item.board) && Array.isArray(item.board.walls) && item.board.walls.every(cell) &&
@@ -87,6 +129,14 @@ function isFrame(item: unknown): item is ScriptedFrame {
     !text(item.label) || !text(item.detail) || !object(item.score) ||
     typeof item.score.value !== 'number' || !Number.isFinite(item.score.value) || !text(item.score.unit) ||
     !['running', 'success', 'timeout', 'correct', 'incorrect', 'complete'].some(status => status === item.status)) return false;
+  if (item.navigation !== undefined) {
+    const nav = item.navigation;
+    const nonnegativeInteger = (value: unknown): value is number =>
+      typeof value === 'number' && Number.isInteger(value) && value >= 0;
+    if (!object(nav) || !nonnegativeInteger(nav.moves) || !nonnegativeInteger(nav.blockedMoves) ||
+      nav.blockedMoves > nav.moves || !nonnegativeInteger(nav.shortestPath) || nav.shortestPath === 0 ||
+      (item.status === 'success' && nav.moves < nav.shortestPath)) return false;
+  }
   if (item.reset !== undefined && item.reset !== true) return false;
   if (item.token !== undefined && (!object(item.token) || !text(item.token.text) ||
     (item.token.from !== 'sender' && item.token.from !== 'receiver'))) return false;
@@ -96,7 +146,7 @@ function isFrame(item: unknown): item is ScriptedFrame {
 export async function readScriptedRun(
   response: Response, scenario: string, caseId: string | undefined,
   publish: (event: ScriptedEvent) => void | Promise<void>,
-  wait?: RuleDataWait,
+  wait?: RuleDataWait, liveOnly = false,
 ): Promise<void> {
   if (!response.ok || !response.body || !response.headers.get('Content-Type')?.includes('application/x-ndjson')) {
     throw new Error('The local rule-engine stream is unavailable.');
@@ -110,8 +160,11 @@ export async function readScriptedRun(
     if (!object(item) || end) throw new Error('Unexpected stream record.');
     if (!header) {
       if (!isHeader(item, scenario, caseId)) throw new Error('Invalid scripted run header.');
+      if (liveOnly && item.source === 'scripted') throw new Error('This run requires a live policy.');
       header = item;
       await publish(item);
+    } else if (item.type === 'error' && text(item.message)) {
+      throw new Error(item.message);
     } else if (item.type === 'frame' && isFrame(item.frame)) {
       const wasTerminal = previous !== undefined && previous.status !== 'running';
       if ((item.frame.reset === true) !== wasTerminal ||

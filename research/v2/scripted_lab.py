@@ -1,47 +1,29 @@
-"""Loopback-only stream of deterministic, model-free rule checks."""
+"""Loopback-only streams for live policies and deterministic rule fixtures."""
 
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import chain
 import json
+from pathlib import Path
 from time import sleep
 from urllib.parse import parse_qs, urlsplit
 
+from .lab_frames import board, frame, navigation_steps
+from .live_lab import live_cases, live_scenario
+from .observer_live import CROSS_CASES, OBSERVER_CASES, load_observer
+from .observer_protocol import read_protocol
+from .pair_live import PAIR_CASES, PairedPolicies, load_adapters
 from .lab_manifest import load_manifest, modeling_actions
 from .scenario_rules import Channel, Communication, Cooperation, Modeling, Presence, PresenceCondition, Walk
 from .solo import Action, Grid, SoloEpisode
-
-
-def board(walls, *markers):
-    return {"walls": sorted(walls), "markers": [
-        {"cell": cell, "label": label, "kind": kind} for cell, label, kind in markers
-    ]}
-
-
-def frame(positions, label, detail, value, unit, status="running", **extras):
-    return {
-        "actors": dict(zip(("sender", "receiver"), positions)),
-        "label": label, "detail": detail, "status": status,
-        "score": {"value": round(value, 6), "unit": unit}, **extras,
-    }
+from .solo_live import SOLO_CASES, SoloPilot, agent_actions, load_pilot
 
 
 def navigation(case):
     grid = Grid(tuple(case["start"]), tuple(case["goal"]), frozenset(map(tuple, case["walls"])))
     attempts = case["attempts"] if "attempts" in case else [case["moves"]]
     for index, actions in enumerate(attempts):
-        episode = SoloEpisode(grid)
-        total = 0
-        yield frame((grid.start,), f"Attempt {index + 1}", "Starting position and visible goal.", 0, "reward",
-                    **({"reset": True} if index else {}))
-        for name in actions:
-            step = episode.step(Action[name])
-            total += step.reward
-            label = "Goal reached" if step.outcome == "success" else "Timeout" if step.outcome else (
-                "Move blocked" if step.blocked else f"Move {name.lower()}"
-            )
-            yield frame((step.position,), label, f"{name.title()} · step {step.step} · reward {step.reward:+.2f}",
-                        total, "reward", step.outcome or "running")
+        yield from navigation_steps(SoloEpisode(grid), (Action[name] for name in actions), index=index)
 
 
 def presence(case):
@@ -106,19 +88,55 @@ def modeling(case, config):
                                  {"cell": b, "label": "Predicted Agent 2", "kind": "prediction"}])
 
 
-def case_choices(config):
-    return [{"id": item["id"], "label": item["label"]} for item in config["scripts"]]
+def case_choices(config, pilot=None):
+    choices = [{"id": item["id"], "label": item["label"]} for item in config["scripts"]]
+    if pilot is not None:
+        choices.extend({"id": key, "label": f"{name} · Held-out navigation"} for key, name in SOLO_CASES.items())
+    return choices
 
 
-def messages(scenario, case_id=None):
+def messages(scenario, case_id=None, pilot=None, *, seed=17, live_only=False, adapters=None, observer=None, partner=None):
     manifest, digest = load_manifest()
     config = manifest["scenarios"][scenario]
-    cases = config["scripts"]
-    case = cases[0] if case_id is None else next((item for item in cases if item["id"] == case_id), None)
-    if case is None:
+    pilot = pilot if scenario == "solo" else None
+    live = case_id in SOLO_CASES and pilot is not None
+    choices = live_cases(scenario, pilot is not None, adapters is not None, observer is not None, partner is not None) if live_only else case_choices(config, pilot)
+    if live_only and case_id is None:
+        case_id = choices[0]["id"]
+        live = case_id in SOLO_CASES
+    cases = [] if live_only else config["scripts"]
+    case = (cases[0] if cases else None) if case_id is None else next((item for item in cases if item["id"] == case_id), None)
+    policy_case = live_only and any(entry["id"] == case_id for entry in choices) and not live
+    if case is None and not live and not policy_case:
         raise KeyError(case_id)
-
-    if scenario in ("solo", "learning"):
+    provenance = {"source": "scripted"}
+    if live:
+        case = {"id": case_id, "condition": "policy"}
+        index = tuple(SOLO_CASES).index(case_id)
+        policy = SOLO_CASES[case_id]
+        map_id, grid = pilot.select_map(seed)
+        provenance = {"source": "inference-generated", "checkpoint": pilot.checkpoints[index].digest,
+                      "map": map_id, "policy": policy, "agentId": index + 1, "seed": seed}
+        terrain = board(grid.walls, (grid.goal, "Goal", "goal"))
+        episode = SoloEpisode(grid)
+        steps = navigation_steps(episode, agent_actions(pilot, episode, index), agent=policy)
+    elif policy_case:
+        case = {"id": case_id, "condition": case_id}
+        policy, terrain, steps = live_scenario(scenario, case_id, seed, config["initial"], adapters, observer, partner)
+        provenance = {"source": "live-policy", "policy": policy, "seed": seed}
+        if case_id in PAIR_CASES.get(scenario, {}):
+            provenance.update(source="inference-generated", checkpoint=adapters.digest, trainingSeed=adapters.seed)
+        if case_id in OBSERVER_CASES.get(scenario, {}) or (scenario == "communication" and case_id in CROSS_CASES):
+            observed = case_id in OBSERVER_CASES.get(scenario, {})
+            checkpoint = observer if observed else adapters
+            _, protocol = read_protocol()
+            provenance.update(source="inference-generated", checkpoint=checkpoint.digest,
+                              trainingSeed=checkpoint.seed, observationProtocol=protocol)
+            if scenario == "presence" and seed % 2:
+                provenance["roleOrderReversed"] = True
+            if scenario == "communication" and case_id != "agent-pair-new-layout":
+                provenance.update(partnerSeed=partner.seed, partnerCheckpoint=partner.digest)
+    elif scenario in ("solo", "learning"):
         terrain, steps = board(case["walls"], (case["goal"], "Goal", "goal")), navigation(case)
     elif scenario == "presence":
         terrain, steps = board(Presence.walls, ((2, 1), "Probe cell", "input")), presence(case)
@@ -131,9 +149,9 @@ def messages(scenario, case_id=None):
     else:
         terrain, steps = board(()), modeling(case, config["initial"])
     yield {
-        "type": "start", "version": 1, "source": "scripted", "scenario": scenario,
+        "type": "start", "version": 1, **provenance, "scenario": scenario,
         "case": case["id"], "condition": case["condition"], "manifest": digest,
-        "board": terrain, "cases": case_choices(config),
+        "board": terrain, "cases": choices,
     }
     count = 0
     for count, step in enumerate(steps, start=1):
@@ -141,7 +159,8 @@ def messages(scenario, case_id=None):
     yield {"type": "end", "count": count}
 
 
-def make_server(port=4175, interval=0.7):
+def make_server(port=4175, interval=0.7, pilot: SoloPilot | None = None, adapters: PairedPolicies | None = None, *,
+                observer=None, partner=None):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             try:
@@ -153,13 +172,16 @@ def make_server(port=4175, interval=0.7):
             url = urlsplit(self.path)
             params = parse_qs(url.query)
             scenario = params.get("scenario", [""])[0]
+            live_only = params.get("mode") == ["live"]
             if url.path == "/api/lab/cases":
                 manifest, digest = load_manifest()
                 config = manifest["scenarios"].get(scenario)
                 if config is None:
                     self.send_error(404, "Unknown scenario")
                     return
-                data = json.dumps({"scenario": scenario, "manifest": digest, "cases": case_choices(config)}).encode()
+                solo_pilot = pilot if scenario == "solo" else None
+                choices = live_cases(scenario, solo_pilot is not None, adapters is not None, observer is not None, partner is not None) if live_only else case_choices(config, solo_pilot)
+                data = json.dumps({"scenario": scenario, "manifest": digest, "cases": choices}).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Cache-Control", "no-store")
@@ -170,7 +192,14 @@ def make_server(port=4175, interval=0.7):
             if url.path != "/api/lab/run":
                 self.send_error(404)
                 return
-            stream = messages(scenario, params.get("case", [None])[0])
+            try:
+                seed = int(params.get("seed", ["17"])[0])
+                if not 0 <= seed <= 2147483647:
+                    raise ValueError
+            except ValueError:
+                self.send_error(400, "Seed must be an integer from 0 to 2147483647")
+                return
+            stream = messages(scenario, params.get("case", [None])[0], pilot, seed=seed, live_only=live_only, adapters=adapters, observer=observer, partner=partner)
             try:
                 header = next(stream)
             except KeyError:
@@ -180,11 +209,18 @@ def make_server(port=4175, interval=0.7):
             self.send_header("Content-Type", "application/x-ndjson")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
-            for item in chain((header,), stream):
-                self.wfile.write(json.dumps(item, separators=(",", ":"), allow_nan=False).encode() + b"\n")
+            try:
+                for item in chain((header,), stream):
+                    self.wfile.write(json.dumps(item, separators=(",", ":"), allow_nan=False).encode() + b"\n")
+                    self.wfile.flush()
+                    if item["type"] == "frame":
+                        sleep(interval)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                return
+            except (ImportError, RuntimeError, OSError, ValueError) as error:
+                self.log_error("Lab run failed: %s", str(error))
+                self.wfile.write(b'{"type":"error","message":"The policy run failed. Check the lab service terminal."}\n')
                 self.wfile.flush()
-                if item["type"] == "frame":
-                    sleep(interval)
 
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
@@ -192,9 +228,28 @@ def make_server(port=4175, interval=0.7):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=4175)
+    parser.add_argument("--solo-pilot", "--agent-1-pilot", dest="solo_pilot", type=Path,
+                        help="Enable the two archived policies from a local pilot directory")
+    parser.add_argument("--pair-adapters", type=Path, help="Task heads fitted against the same two solo checkpoints")
+    parser.add_argument("--observer-heads", type=Path, help="Observation heads trained on the selected pair")
+    parser.add_argument("--cross-partner", type=Path, help="Differently trained partner checkpoint for cross-play")
     args = parser.parse_args()
-    with make_server(port=args.port) as server:
-        print(f"Model-free lab rules on http://127.0.0.1:{server.server_port}", flush=True)
+    if (args.observer_heads or args.cross_partner) and not args.pair_adapters:
+        parser.error("--observer-heads and --cross-partner require --pair-adapters.")
+    if args.pair_adapters and not args.solo_pilot:
+        parser.error("--pair-adapters requires --solo-pilot.")
+    try:
+        pilot = load_pilot(args.solo_pilot) if args.solo_pilot else None
+        adapters = load_adapters(args.pair_adapters, pilot) if args.pair_adapters else None
+        observer = load_observer(args.observer_heads, adapters) if args.observer_heads else None
+        partner = load_adapters(args.cross_partner, pilot) if args.cross_partner else None
+        if partner is not None and partner.seed == adapters.seed:
+            raise ValueError("Cross-play requires different head-training seeds.")
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, ImportError) as error:
+        parser.error(f"Could not verify model artifacts: {error}")
+    with make_server(port=args.port, pilot=pilot, adapters=adapters, observer=observer, partner=partner) as server:
+        mode = "Archived pair enabled for manual solo runs" if pilot else "live reference policies"
+        print(f"Lab rule service on http://127.0.0.1:{server.server_port} ({mode})", flush=True)
         server.serve_forever()
 
 

@@ -70,3 +70,46 @@ def test_http_stream_matches_the_local_rule_output():
         finally:
             server.shutdown()
             thread.join()
+
+
+def test_live_catalog_and_stream_for_every_scenario():
+    from research.v2.live_lab import live_cases
+
+    design, _ = load_manifest()
+    for scenario in design["scenarios"]:
+        cases = live_cases(scenario)
+        for case in cases:
+            rows = list(messages(scenario, case["id"], seed=17, live_only=True))
+            assert rows[0]["source"] == "live-policy"
+            assert rows[0]["policy"] and rows[0]["seed"] == 17
+            assert rows[0]["cases"] == cases
+            frames = [row["frame"] for row in rows[1:-1]]
+            assert frames[0]["status"] == "running"
+            assert frames[-1]["status"] != "running"
+            assert rows[-1]["count"] == len(frames)
+            assert [frame["sequence"] for frame in frames] == list(range(len(frames)))
+            assert rows == list(messages(scenario, case["id"], seed=17, live_only=True))
+
+
+def test_seed_changes_runtime_decisions_and_environment_reports_failures():
+    def frames(scenario, case, seed):
+        return [row["frame"] for row in messages(scenario, case, seed=seed, live_only=True) if row["type"] == "frame"]
+
+    solo = [frames("solo", "uniform", seed) for seed in range(8)]
+    assert len({tuple(frame["detail"] for frame in run) for run in solo}) > 1
+    blocked = [(prior, frame) for run in solo for prior, frame in zip(run, run[1:])
+               if "blocked by wall or boundary" in frame["detail"]]
+    assert blocked
+    assert all(prior["actors"] == frame["actors"] and prior["score"]["value"] > frame["score"]["value"]
+               for prior, frame in blocked)
+    assert any(frame["status"] == "timeout" for _, frame in blocked)
+    assert any(run[-1]["status"] == "timeout" for run in solo)
+    learning = frames("learning", "task-feedback", 17)
+    assert len([frame for frame in learning if frame.get("reset")]) == 3
+    assert all(frame["label"].startswith("Attempt") for frame in learning if frame.get("reset"))
+    clean = frames("communication", "clean", 17)
+    erased = frames("communication", "erased", 17)
+    assert clean[1]["token"]["text"].startswith("T")
+    assert "token" not in erased[1]
+    assert frames("cooperation", "solo-control", 17)[-1]["status"] == "timeout"
+    assert any("after" in frame["detail"].lower() for frame in frames("modeling", "capability-change", 17))

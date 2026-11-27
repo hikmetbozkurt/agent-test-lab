@@ -15,7 +15,7 @@ function world([row, column]: Cell, height = 0): [number, number, number] {
   return [column - center, height, row - center];
 }
 
-function Actor({ role, cell, snap }: { role: AgentRole; cell: Cell; snap: boolean }) {
+function Actor({ role, cell, snap, visualRole = role }: { role: AgentRole; cell: Cell; snap: boolean; visualRole?: AgentRole }) {
   const group = useRef<Group>(null);
   const [visual, setVisual] = useState<{ model: Object3D; offset: Vector3; scale: number }>();
   const { gl, invalidate } = useThree();
@@ -23,7 +23,7 @@ function Actor({ role, cell, snap }: { role: AgentRole; cell: Cell; snap: boolea
   const firstPosition = useRef(world(cell));
 
   useEffect(() => {
-    const asset = acquireProductionAsset(role);
+    const asset = acquireProductionAsset(visualRole);
     let active = true;
     void asset.promise.then(({ scene }) => {
       if (!active) return;
@@ -35,7 +35,7 @@ function Actor({ role, cell, snap }: { role: AgentRole; cell: Cell; snap: boolea
       // Keep the color-matched arena marker visible if the sculpture cannot be loaded.
     });
     return () => { active = false; asset.release(); };
-  }, [role]);
+  }, [visualRole]);
 
   useEffect(() => {
     if (snap) group.current?.position.set(...world([row, column]));
@@ -62,7 +62,7 @@ function Actor({ role, cell, snap }: { role: AgentRole; cell: Cell; snap: boolea
     <group ref={group} position={firstPosition.current}>
       <mesh position-y={0.018}>
         <cylinderGeometry args={[0.26, 0.26, 0.035, 28]} />
-        <meshStandardMaterial color={colors[role]} />
+        <meshStandardMaterial color={colors[visualRole]} />
       </mesh>
       {visual ? (
         <group position={visual.offset} scale={visual.scale}>
@@ -71,18 +71,20 @@ function Actor({ role, cell, snap }: { role: AgentRole; cell: Cell; snap: boolea
       ) : (
         <mesh position-y={0.23}>
           <capsuleGeometry args={[0.12, 0.19, 4, 10]} />
-          <meshStandardMaterial color={colors[role]} />
+          <meshStandardMaterial color={colors[visualRole]} />
         </mesh>
       )}
     </group>
   );
 }
 
-function Arena({ board, frame, snap, onFallback }: {
+function Arena({ board, frame, snap, onFallback, soloSecond, reversed }: {
   board: ScenarioBoard;
   frame: ScenarioFrame;
   snap: boolean;
   onFallback: () => void;
+  soloSecond: boolean;
+  reversed: boolean;
 }) {
   const { camera, gl } = useThree();
   useFrame(() => { gl.domElement.dataset.renderedSequence = String(frame.sequence); });
@@ -119,8 +121,8 @@ function Arena({ board, frame, snap, onFallback }: {
           <meshBasicMaterial color={kind === 'goal' ? '#9acbac' : kind === 'prediction' ? '#efbb88' : '#9cdce7'} />
         </mesh>
       ))}
-      {sender && <Actor role="sender" cell={sender} snap={snap} />}
-      {receiver && <Actor role="receiver" cell={receiver} snap={snap} />}
+      {sender && <Actor role="sender" cell={sender} snap={snap} visualRole={soloSecond || reversed ? "receiver" : "sender"} />}
+      {receiver && <Actor role="receiver" cell={receiver} snap={snap} visualRole={reversed ? "sender" : "receiver"} />}
       {token && sender && receiver && (
         <mesh position={world([(sender[0] + receiver[0]) / 2, (sender[1] + receiver[1]) / 2], 0.36)}>
           <octahedronGeometry args={[0.2]} />

@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "learning": {
+    "layoutGroups": [
+      96,
+      121
+    ],
+    "seeds": [
+      151,
+      163,
+      179,
+      193,
+      211,
+      227,
+      241,
+      257,
+      271,
+      283
+    ],
+    "budgets": [
+      0,
+      4096,
+      8192,
+      16384
+    ],
+    "primaryContrast": [
+      8192,
+      16384
+    ],
+    "bootstrapReplicates": 10000,
+    "bootstrapSeed": 31861
+  },
+  "policies": {
+    "seeds": [
+      17,
+      41,
+      73,
+      101,
+      137
+    ],
+    "presenceProbes": 4,
+    "presenceSplitSeed": 77023,
+    "modelingTrainingDirections": [
+      "EAST",
+      "WEST"
+    ],
+    "modelingEvaluationDirections": [
+      "NORTH",
+      "SOUTH"
+    ]
+  },
+  "cooperation": {
+    "layouts": [
+      {
+        "id": "same-side",
+        "walls": [],
+        "starts": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "pads": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "equal-distance",
+        "walls": [],
+        "starts": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "pads": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "dual-aisle",
+        "walls": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "starts": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "pads": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "asymmetry",
+        "walls": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "starts": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "pads": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "communication": {
+    "layoutSeed": 67169,
+    "layouts": [
+      {
+        "id": "north-south",
+        "candidates": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "remote-diagonal",
+        "candidates": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "reversed",
+        "candidates": [
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "adjacent-swapped",
+        "candidates": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "repetitionsPerLayout": 16,
+    "conditions": [
+      "clean",
+      "erased",
+      "random",
+      "shuffled",
+      "fixed"
+    ]
+  }
+}

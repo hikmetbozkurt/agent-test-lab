@@ -1,11 +1,12 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { initialRuleRun, ruleRunReducer } from './scriptedLifecycle';
-import { readRuleCases, readScriptedRun, RuleDataTimeout, waitForRuleData } from './scriptedStream';
+import { checkpointCase, readRuleCases, readScriptedRun, RuleDataTimeout, waitForRuleData } from './scriptedStream';
 import type { RuleCase, ScriptedFrame } from './scriptedStream';
 
-function labUrl(path: 'run' | 'cases', scenario: string, caseId?: string): string {
-  const query = new URLSearchParams({ scenario });
+function labUrl(path: 'run' | 'cases', scenario: string, caseId?: string, seed?: string): string {
+  const query = new URLSearchParams({ scenario, mode: 'live' });
   if (caseId) query.set('case', caseId);
+  if (seed !== undefined) query.set('seed', seed);
   return import.meta.env.BASE_URL + 'api/lab/' + path + '?' + query;
 }
 
@@ -31,7 +32,7 @@ export function useScriptedRun(
         const items = readRuleCases(await waitForRuleData(response.json(), { signal }), scenario);
         if (!signal.aborted) setCatalog(items);
       } catch {
-        // The check can still request the server's default case and report any connection error.
+        // Starting a run reports connection errors and can refresh the catalog.
       } finally {
         lookup.abort();
       }
@@ -42,7 +43,7 @@ export function useScriptedRun(
     };
   }, [scenario]);
 
-  async function start() {
+  async function start(seed: string) {
     controller.current?.abort();
     const connection = new AbortController();
     controller.current = connection;
@@ -50,7 +51,8 @@ export function useScriptedRun(
     const request = ++nextRequest.current;
     dispatch({ type: 'start', request });
     try {
-      const response = await waitForRuleData(fetch(labUrl('run', scenario, selected), { signal }), { signal });
+      const wait = checkpointCase(selected) ? { signal, timeoutMs: 20000 } : { signal };
+      const response = await waitForRuleData(fetch(labUrl('run', scenario, selected, seed), { signal }), wait);
       let lastShown = Number.NEGATIVE_INFINITY;
       await readScriptedRun(response, scenario, selected, async (event) => {
         if (signal.aborted) return;
@@ -65,7 +67,7 @@ export function useScriptedRun(
           await showFrame(event.frame, signal);
           lastShown = performance.now();
         } else dispatch({ type: 'end', request });
-      }, { signal });
+      }, wait, true);
     } catch (error) {
       if (!signal.aborted) {
         if (error instanceof RuleDataTimeout) dispatch({ type: 'timeout', request });
