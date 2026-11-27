@@ -1,6 +1,7 @@
 # Public release allowlist. Keep local-only directories outside the repository index.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/LICENSE
 !/THIRD_PARTY_NOTICES.md

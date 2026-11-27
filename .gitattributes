@@ -1,0 +1,3 @@
+# Serving and tests validate the exact published bytes.
+web/public/assets/**/*.graph.json -text
+web/public/assets/**/*.manifest.json -text
